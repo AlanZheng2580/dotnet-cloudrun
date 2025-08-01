@@ -62,6 +62,7 @@ namespace CloudDemo.MvcCore.Controllers
             }
         }
 
+        [HttpGet("/")]
         public async Task<ActionResult> Index()
         {
             return View(new HomeViewModel(await DetermineRuntime()));

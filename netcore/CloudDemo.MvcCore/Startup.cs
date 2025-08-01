@@ -55,6 +55,7 @@ namespace CloudDemo.MvcCore
             {
                 app.UseExceptionHandler("/Home/Error");
             }
+            app.UsePathBase("/tpor/api");
             app.UseStaticFiles();
 
             app.UseRouting();
