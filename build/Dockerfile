@@ -19,17 +19,17 @@
 # under the License.
 #
 
-FROM mcr.microsoft.com/dotnet/sdk:6.0 AS DotNetBuilder
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS DotNetBuilder
 WORKDIR /src
 
 COPY . .
 
 WORKDIR /src/netcore
 RUN dotnet restore
-RUN dotnet publish -c Release -f net6.0
+RUN dotnet publish -c Release -f net8.0
 
 
-FROM mcr.microsoft.com/dotnet/aspnet:6.0
+FROM mcr.microsoft.com/dotnet/aspnet:8.0
 EXPOSE 8080
 
 #------------------------------------------------------------------------------
@@ -37,7 +37,7 @@ EXPOSE 8080
 #------------------------------------------------------------------------------
 
 WORKDIR /app
-COPY --from=DotNetBuilder /src/netcore/CloudDemo.MvcCore/bin/Release/net6.0/publish/ /app/
+COPY --from=DotNetBuilder /src/netcore/CloudDemo.MvcCore/bin/Release/net8.0/publish/ /app/
 
 ENV ASPNETCORE_URLS=http://0.0.0.0:8080
 
